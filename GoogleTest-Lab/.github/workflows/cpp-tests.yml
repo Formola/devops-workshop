@@ -1,0 +1,45 @@
+name: C++ GoogleTest Auto-grading
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ "main", "master" ]
+    paths-ignore:
+          - 'README.md'
+          - '*.md'                   # Oppure ignora tutti i file Markdown
+  pull_request:
+    branches: [ "main", "master" ]
+    paths-ignore:
+      - 'README.md'
+      - '*.md'
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+
+    - name: Configure and Build
+      run: |
+        mkdir build
+        cd build
+        cmake ..
+        make
+
+    - name: Run Tests (Level 1)
+      working-directory: build/level1_basic
+      run: ctest --output-on-failure
+
+    - name: Run Tests (Level 1 with fixture)
+      working-directory: build/level1_advanced
+      run: ctest --output-on-failure
+
+    - name: Run Tests (Level 2)
+      working-directory: build/level2_intermediate
+      run: ctest --output-on-failure
+
+    - name: Run Tests (Level 3)
+      working-directory: build/level3_advanced
+      run: ctest --output-on-failure

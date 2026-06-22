@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>docs.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> or <div class="page"></div> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="roadmap-for-financial-data-platform-final-release-e-organization">Roadmap for ‘Financial Data Platform’ Final Release e Organization</h1>
+<p>A multi-language software delivery project designed to process, aggregate, and validate financial transactions.</p>
+<h2 id="project-purpose">Project Purpose</h2>
+<p>A financial institution receives daily transaction data (CSV). Before routing this data to downstream reporting systems, it must be aggregated by a high-performance C++ engine and validated by a robust Python service.</p>
+<h3 id="repository-structure">Repository Structure</h3>
+<ul>
+<li><code>cpp-engine/</code>: C++17 engine that aggregates CSV data into JSON metrics.</li>
+<li><code>python-validator/</code>: Python service that enforces business rules on the JSON output.</li>
+<li><code>data/</code>: Sample input files.</li>
+<li><code>docs/</code>: Architecture diagrams and team planning templates.</li>
+<li><code>.github/workflows/</code>: CI/CD automation.</li>
+</ul>
+<hr>
+<h4 id="what-needs-to-be-completed">What needs to be completed?</h4>
+<h5 id="c-engine">C++ Engine</h5>
+<ul>
+<li>TransactionProcessor.cpp: implements other business logic rules.</li>
+<li>Test_processor.cpp: need to implement 4 GoogleTest suite in c++.</li>
+<li>CmakeList.txt: enable compiler warning</li>
+</ul>
+<h5 id="python-validator">Python Validator</h5>
+<p>validate.py: contains a simple json.load() to check if the output report.json file is correctly formatted. Need to add constraints (3) in the validate_report method.
+test_validate.py: implement 4 test for validating the final produces report.json using pytest library.</p>
+<hr>
+<h4 id="team-e-repository-organization">Team e Repository Organization</h4>
+<p>Project Manager: defines roadmap.
+DevOps Engineer: defines ci/cd pipeline and infrastructure.
+C++ Devs: adjust business logic rules and implements the missing 4 GoogleTest.
+Python Devs: add missing constraints in the validate method and implements 4 test with pytest library.</p>
+<h4 id="github-repository">Github Repository</h4>
+<p><a href="https://github.com/Formola/Lab-CICD-Pipeline-githubactions">https://github.com/Formola/Lab-CICD-Pipeline-githubactions</a></p>
+<p>Project Manager creates a principal repository and invites the team members.
+Rules: keep main branch clean. To implements missing TODOs, everyone should create a separate git branch to implements the feature. After a team review, that feature can be merged inthe main branch (useful for probably later pipeline github action!). Best practice suggests to open Pull Request for merging in main.</p>
+<hr>
+<h5 id="c-devs-paolo-e-matteo">C++ Devs: Paolo e Matteo</h5>
+<p>adjust business logic rules and implements the missing 4 GoogleTest.</p>
+<ul>
+<li>TransactionProcess.h: adjust Report struct to extend business logic.</li>
+<li>TransactionProcessor.cpp: implements other business logic rules.</li>
+<li>Test_processor.cpp: need to implement 4 GoogleTest suite in c++.</li>
+<li>CmakeList.txt: enable compiler warning</li>
+</ul>
+<h5 id="working-branches-for-c">Working Branches for c++</h5>
+<p>business_logic_c++
+C++Test</p>
+<hr>
+<h5 id="python-devs-maria-pia-e-massimo">Python Devs: Maria Pia e Massimo</h5>
+<p>add missing constraints in the validate method and implements 4 test with pytest library.</p>
+<p>validate.py: contains a simple json.load() to check if the output report.json file is correctly formatted. Need to add constraints (3) in the validate_report method.
+test_validate.py: implement 4 test for validating the final produces report.json using pytest library.</p>
+<h5 id="working-branches-for-python">Working Branches for python</h5>
+<p>python-validator-tests
+python_tests_validate</p>
+<hr>
+<h4 id="devops-engineer-paolo">DevOps Engineer: Paolo</h4>
+<p>Pipeline Github Actions.</p>
+<p>La pipeline consiste in un workflow di build e testing per entrambi gli ambienti c++ e python.
+Si attiva ogni volta che viene eseguito un push su un branch secondario (tutti tranne main). Il suo compito è scaricare il codice su un server temporaneo per compilarlo e testarlo in totale isolamento.
+Prima verifica il codice C++ eseguendo test unitari, poi configura l'ambiente Python per testare il validatore.
+Successivamente, esegue un test di integrazione simulando il lavoro reale: fa elaborare un file CSV al C++ e fa controllare il risultato JSON a Python. Se tutto funziona senza intoppi, la pipeline diventa verde, confermando che le modifiche sono sicure e pronte per essere unite al branch principale.</p>
+<p>Quando gli step sono tutti completati con successo, si può procedere con la PR. Dopo la review in team si fa il merge in main.</p>
+<p><img src="image.png" alt="alt text"></p>
+<h4 id="results">Results</h4>
+<p><img src="image-1.png" alt="alt text"></p>
+<p><img src="image-2.png" alt="alt text"></p>
+<p><img src="image-3.png" alt="alt text"></p>
+
+</body>
+</html>

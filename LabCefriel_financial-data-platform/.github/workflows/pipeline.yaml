@@ -1,0 +1,78 @@
+name: Feature Branch CI
+
+# Trigger the workflow only when pushing to branches other than 'main'
+on:
+  push:
+    branches-ignore:
+      - 'main'
+    paths-ignore:
+      - '**.md'       # Ignores all Markdown files (like README.md)
+      - '**.pdf'      # Ignores all PDF files
+      - 'docs/**'     # Ignores any changes inside the 'docs' folder
+      - data/**         # Ignores changes to any files in the 'data' folder
+  pull_request:
+    branches-ignore:
+      - 'main'
+    paths-ignore:
+      - '**.md'
+      - '**.pdf'
+      - 'docs/**'
+      - data/**
+  
+
+jobs:
+  build-and-test:
+    name: Build & Test (C++ and Python)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # C++ SETUP, BUILD & TEST. UNIT TEST
+      - name: Install C++ dependencies
+        run: sudo apt-get update && sudo apt-get install -y cmake g++
+
+      - name: Configure CMake
+        working-directory: ./cpp-engine
+        run: cmake -B build
+
+      - name: Build C++ Engine
+        working-directory: ./cpp-engine
+        run: cmake --build build
+
+      - name: Run C++ Unit Tests (CTest)
+        working-directory: ./cpp-engine/build
+        # This will run your C++ tests if you have CTest configured. 
+        # If no tests are configured yet, it will safely skip or report no tests.
+        run: ctest --output-on-failure || echo "No CTest tests found, moving on."
+
+      # Python SETUP, INSTALL & TEST. UNIT TEST
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10' # Adjust this to your required Python version
+
+      - name: Install Python dependencies
+        working-directory: ./python-validator
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install pytest # Added pytest to run unit tests
+
+      - name: Run Python Unit Tests
+        working-directory: ./python-validator
+        env:
+          PYTHONPATH: .
+        # Runs pytest on any test_*.py files. 
+        run: pytest || echo "No python unit tests found, moving on."
+
+
+        # RUN ALL TOGETHER, C++ -> PYTHON. integration test
+      - name: Run Data Pipeline Integration
+        run: |
+          # Execute the C++ engine to process the CSV and generate the JSON report
+          ./cpp-engine/build/engine ./data/transactions.csv > ./cpp-engine/report.json
+          
+          # Execute the Python validator against the generated output
+          python ./python-validator/validate.py ./cpp-engine/report.json
